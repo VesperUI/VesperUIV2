@@ -4,6 +4,8 @@ A Luau interface library for Roblox experiences. Eclipse pairs a graphite window
 
 **[Download the Studio demo](https://github.com/VesperUI/VesperUIV2/raw/refs/heads/main/dist/Eclipse.rbxlx)** · **[Download the ModuleScript](https://github.com/VesperUI/VesperUIV2/raw/refs/heads/main/dist/Vesper.rbxmx)** · [Standalone Luau](https://raw.githubusercontent.com/VesperUI/VesperUIV2/main/dist/Vesper.luau) · [Complete ZIP](https://github.com/VesperUI/VesperUIV2/archive/refs/heads/main.zip)
 
+[Library-only loadstring](#library-only-loadstring) · [Simple example](#simple-example) · [Studio setup](#use-it-in-your-experience)
+
 ## Try the demo
 
 Open [dist/Eclipse.rbxlx](dist/Eclipse.rbxlx) in Roblox Studio and press **Play**. Start on **General**, try **Appearance** and **Profiles**, then open **Gallery** for the 3D preview.
@@ -26,6 +28,122 @@ For a Luau test client that provides both `game:HttpGet` and `loadstring`, this 
 ```luau
 loadstring(game:HttpGet("https://raw.githubusercontent.com/VesperUI/VesperUIV2/main/examples/Latest.luau?t=" .. os.time()))()
 ```
+
+## Library-only loadstring
+
+Use this line at the top of your own script to load Vesper without opening the demo. It fetches and runs the library from `main` each time, including future changes. Your test client must provide `game:HttpGet` and `loadstring`.
+
+```luau
+local Vesper = loadstring(game:HttpGet("https://raw.githubusercontent.com/VesperUI/VesperUIV2/main/dist/Vesper.luau?t=" .. os.time()))()
+```
+
+## Simple example
+
+Copy the whole block to create **My Hub**. It already includes the loader. In Roblox Studio, follow the [Studio setup](#use-it-in-your-experience) and replace the first line with `local Vesper = require(game:GetService("ReplicatedStorage"):WaitForChild("Vesper"))`.
+
+```luau
+local Vesper = loadstring(game:HttpGet("https://raw.githubusercontent.com/VesperUI/VesperUIV2/main/dist/Vesper.luau?t=" .. os.time()))()
+
+local Window = Vesper:CreateWindow({
+    Name = "My Hub",
+    Version = "1.0",
+    Theme = "Eclipse",
+    Size = Vector2.new(790, 490),
+    Minimize = {
+        Keybind = Enum.KeyCode.RightShift,
+        Logo = {
+            Size = 48,
+            Draggable = true,
+            SnapToEdge = true,
+            Glow = true,
+        },
+    },
+    Loading = {
+        Enabled = true,
+        Title = "My Hub",
+        Subtitle = "Powered by VesperUI",
+        Duration = 2,
+    },
+})
+
+local Main = Window:Tab("Main", "house")
+local Left = Main:Section("General", "Left")
+local Right = Main:Section("Customization", "Right")
+
+Left:Button({
+    Name = "Click Me",
+    Icon = "mouse-pointer-click",
+    Callback = function()
+        print("Button clicked!")
+    end,
+})
+
+Left:Toggle({
+    Name = "Enable Feature",
+    Description = "Enable or disable this feature",
+    Flag = "MyToggle",
+    Default = false,
+    Callback = function(Value)
+        print("Toggle:", Value)
+    end,
+})
+
+Left:Slider({
+    Name = "Field of View",
+    Flag = "FOV",
+    Min = 60,
+    Max = 120,
+    Default = 70,
+    Increment = 1,
+    Suffix = "°",
+    Callback = function(Value)
+        local camera = workspace.CurrentCamera
+        if camera then camera.FieldOfView = Value end
+    end,
+})
+
+Right:Dropdown({
+    Name = "Select Mode",
+    Flag = "Mode",
+    Options = { "Normal", "Advanced", "Custom" },
+    Default = "Normal",
+    Callback = function(Value)
+        print("Selected:", Value)
+    end,
+})
+
+Right:ColorPicker({
+    Name = "Accent Color",
+    Default = Color3.fromHex("C0ACFF"),
+    Callback = function(Color)
+        Window:SetAccent(Color)
+    end,
+})
+
+Right:Input({
+    Name = "Username",
+    Placeholder = "Enter username...",
+    Callback = function(Value)
+        print("Username:", Value)
+    end,
+})
+
+Window:Category("Personalization")
+Window:CreateThemeTab()
+Window:CreateConfigTab()
+Window:CreateSettingsTab()
+Window:CreateFavoritesTab()
+Window:CreateKeybindsTab()
+
+Window:Notify({
+    Title = "My Hub",
+    Content = "Successfully loaded!",
+    Type = "Success",
+    Duration = 5,
+})
+```
+
+Change `Name` and `Theme` to customize the window. Replace the `print` calls with your game logic. Keep each saved control's `Flag` unique and stable so [profiles](docs/Profiles.md) keep working when you rename a control.
 
 ## Use it in your experience
 
