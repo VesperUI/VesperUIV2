@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="332" viewBox="0 0 1280 332" role="img" aria-labelledby="name desc">
+  <title id="name">VesperUI V2 · Eclipse</title>
+  <desc id="desc">A lavender V and a blue solar eclipse above layers of dark mountain peaks.</desc>
+  <defs>
+    <clipPath id="panel"><rect width="1280" height="332" rx="24"/></clipPath>
+    <linearGradient id="night" x2="1" y2=".45">
+      <stop stop-color="#0c0c18"/><stop offset=".52" stop-color="#18162f"/><stop offset="1" stop-color="#111127"/>
+    </linearGradient>
+    <radialGradient id="sky">
+      <stop stop-color="#efdfff"/><stop offset=".22" stop-color="#ad85ff"/>
+      <stop offset=".52" stop-color="#56459b" stop-opacity=".77"/><stop offset="1" stop-color="#1e1d3f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aura">
+      <stop offset=".48" stop-color="white"/><stop offset=".51" stop-color="#e8dbff"/>
+      <stop offset=".55" stop-color="#cbabff" stop-opacity=".7"/><stop offset=".69" stop-color="#8686ff" stop-opacity=".29"/>
+      <stop offset="1" stop-color="#919cff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ice" x1="0" y1=".8" x2=".9" y2=".2">
+      <stop stop-color="#aa84fb"/><stop offset=".52" stop-color="#cfbcff"/><stop offset="1" stop-color="#95caff"/>
+    </linearGradient>
+    <linearGradient id="moon" x1=".75" y1="0" x2=".4" y2="1">
+      <stop stop-color="#292548"/><stop offset=".35" stop-color="#121127"/><stop offset=".75" stop-color="#16152f"/><stop offset="1" stop-color="#443660"/>
+    </linearGradient>
+    <radialGradient id="flare">
+      <stop stop-color="white"/><stop offset=".16" stop-color="#eff9ff" stop-opacity=".92"/>
+      <stop offset=".5" stop-color="#acdfff" stop-opacity=".34"/><stop offset="1" stop-color="#93d0ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ridge">
+      <stop stop-color="#141428"/><stop offset=".7" stop-color="#665593"/><stop offset="1" stop-color="#2f2e59"/>
+    </linearGradient>
+    <path id="star" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12" fill="#fcf9ff"/>
+    <pattern id="dust" width="319" height="197" patternUnits="userSpaceOnUse" fill="#d7d9ff">
+      <circle cx="31" cy="133" r="1"/><circle cx="18" cy="47" r=".65"/><circle cx="61" cy="178" r=".7"/>
+      <circle cx="115" cy="14" r="1"/><circle cx="277" cy="42" r="1.2"/><circle cx="161" cy="170" r=".9"/>
+      <circle cx="302" cy="146" r=".7"/><circle cx="248" cy="88" r=".85"/><circle cx="121" cy="67" r=".8"/>
+      <circle cx="189" cy="112" r="1"/><circle cx="82" cy="91" r=".6"/><circle cx="213" cy="19" r=".65"/>
+    </pattern>
+  </defs>
+  <g clip-path="url(#panel)">
+    <rect width="1280" height="332" fill="url(#night)"/>
+    <ellipse cx="961" cy="245" rx="580" ry="345" fill="url(#sky)"/>
+    <rect width="1280" height="332" fill="url(#dust)" opacity=".58"/>
+    <g fill="none" stroke="#d4d8ff" stroke-width=".9">
+      <circle cx="956" cy="154" r="204" opacity=".18"/>
+      <circle cx="956" cy="154" r="237" opacity=".12"/>
+      <ellipse cx="956" cy="154" rx="398" ry="76" transform="rotate(-18 956 154)" opacity=".26"/>
+    </g>
+    <circle cx="956" cy="154" r="202" fill="url(#aura)"/>
+    <circle cx="956" cy="154" r="101" fill="#f4f2ff"/>
+    <circle cx="953.5" cy="156" r="100.5" fill="url(#moon)" stroke="#e1d3ff" stroke-width=".8"/>
+    <circle cx="1026" cy="83" r="82" fill="url(#flare)"/>
+    <ellipse cx="1026" cy="83" rx="117" ry="4" fill="url(#flare)" transform="rotate(-9 1026 83)"/>
+    <use xlink:href="#star" transform="translate(1026 83) scale(1.9)"/>
+    <use xlink:href="#star" transform="translate(700 106) scale(.84)"/>
+    <use xlink:href="#star" transform="translate(1169 174) scale(.66)"/>
+    <use xlink:href="#star" transform="translate(785 44) scale(.41)"/>
+    <use xlink:href="#star" transform="translate(629 226) scale(.49)"/>
+    <circle cx="1202" cy="16" r="3.8" fill="#c9c6ff"/>
+    <circle cx="753" cy="174" r="3" fill="#f5e0ff"/>
+    <path fill="url(#ridge)" d="M0 279L146 285 300 268 442 295 561 255 623 271 693 242 728 246 788 217 806 226 826 224 889 255 929 269 992 244 1013 246 1070 218 1109 235 1164 201 1211 221 1280 180V332H0Z"/>
+    <path fill="#262344" d="M0 270L88 290 190 273 259 284 375 295 487 289 576 267 633 273 722 234 744 241 761 239 824 269 894 292 962 268 993 270 1045 249 1120 276 1217 214 1280 231V332H0Z"/>
+    <path fill="#17172f" d="M0 254L169 288 212 284 326 300 466 314 572 292 720 260 813 285 866 296 946 306 1056 268 1077 264 1104 250 1128 251 1196 220 1212 223 1280 201V332H0Z"/>
+    <path fill="#0e0e1e" d="M0 286L58 296 146 289 319 316 442 310 570 320 731 295 829 303 945 326 1043 318 1180 279 1280 254V332H0Z"/>
+    <g transform="translate(88 101)">
+      <path fill="#9a84eb" d="M0 15Q-2 11 3 11H26Q29 11 31 15L63 81 51 103Q49 106 46 102Z"/>
+      <path fill="url(#ice)" d="M46 102L91 4Q93 0 96 0H120Q124 0 122 4L74 102Q72 106 69 106H51Q48 106 46 102Z"/>
+      <use xlink:href="#star" transform="translate(56 17) scale(1.6)"/>
+    </g>
+    <g font-family="Segoe UI,Helvetica,Arial,sans-serif">
+      <text x="238" y="178" font-size="91" font-weight="650" fill="#faf9ff" letter-spacing="-4">Vesper<tspan fill="url(#ice)">UI</tspan></text>
+      <text x="245" y="226" font-size="21" font-weight="600" letter-spacing="8" fill="#d5c8fa">ECLIPSE</text>
+      <path stroke="#8984b4" d="M412 218H459"/>
+      <text x="480" y="226" font-size="21" font-weight="500" letter-spacing="4" fill="#b2ccf9">V2.0</text>
+    </g>
+  </g>
+</svg>
