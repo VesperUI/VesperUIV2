@@ -19,6 +19,14 @@ Open [dist/Eclipse.rbxlx](dist/Eclipse.rbxlx) in Roblox Studio and press **Play*
 
 The demo changes camera field of view and perspective and restores them on close. The audio and graphics controls illustrate how to collect values for your game. The [backdrop](examples/Showroom.client.luau) is a separate demo script. Leave it out when installing the library.
 
+### Run the latest demo in a test client
+
+For a Luau test client that provides both `game:HttpGet` and `loadstring`, this line loads the library and example from `main` each time you run it. It executes current repository code, including future changes. In Studio, use the playable place above.
+
+```luau
+loadstring(game:HttpGet("https://raw.githubusercontent.com/VesperUI/VesperUIV2/main/examples/Latest.luau?t=" .. os.time()))()
+```
+
 ## Use it in your experience
 
 1. Insert [dist/Vesper.rbxmx](dist/Vesper.rbxmx) into **ReplicatedStorage** using **Insert from File**. Keep the ModuleScript named `Vesper` with all its children.

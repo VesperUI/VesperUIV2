@@ -50,7 +50,7 @@ files = sorted(p for folder in folders for p in (ROOT / folder).rglob("*")
                if p.is_file() and "__pycache__" not in p.parts)
 files += sorted(ROOT.glob("*.md")) + sorted(ROOT.glob("*.project.json"))
 run("luau-compile", "--null", *(str(p) for p in files if p.suffix == ".luau"))
-for test in ["smoke", "controls", "navigation", "storage"]:
+for test in ["smoke", "controls", "navigation", "storage", "latest"]:
     run("lune", "run", f"tests/{test}.luau")
 verify_studio(DIST / "Vesper.rbxmx", False)
 verify_studio(DIST / "Eclipse.rbxlx", True)

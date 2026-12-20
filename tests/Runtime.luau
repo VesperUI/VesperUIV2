@@ -404,7 +404,7 @@ local function newRuntime()
 		error("Unexpected Vesper warning: " .. table.concat({ ... }, " "), 2)
 	end
 	local library = luau.load(fs.readFile("dist/Vesper.luau"), { environment = env, debugName = "Vesper" })()
-	local function example()
+	local function example(runLoader)
 		local module = instance("ModuleScript")
 		module.Name, module.Parent = "Vesper", services.ReplicatedStorage
 		local exampleEnv = table.clone(env)
@@ -417,6 +417,9 @@ local function newRuntime()
 		camera.Parent = exampleEnv.workspace
 		exampleEnv.workspace.CurrentCamera = camera
 		camera.FieldOfView = 70
+		if runLoader then
+			return runLoader(exampleEnv), camera
+		end
 		luau.load(fs.readFile("examples/Example.client.luau"), { environment = exampleEnv, debugName = "Example" })()
 		return library.Active, camera
 	end

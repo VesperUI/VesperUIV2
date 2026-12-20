@@ -1,5 +1,6 @@
 -- Drop this LocalScript into StarterPlayerScripts with Vesper in ReplicatedStorage.
-local Vesper = require(game:GetService("ReplicatedStorage"):WaitForChild("Vesper"))
+-- The test loader supplies Vesper directly. Studio uses the installed ModuleScript.
+local Vesper = ... or require(game:GetService("ReplicatedStorage"):WaitForChild("Vesper"))
 local player = game:GetService("Players").LocalPlayer
 local window = Vesper:CreateWindow({
 	Name = "Vesper",
