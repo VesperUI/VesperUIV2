@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.luau text eol=lf
+*.rbxmx text eol=lf linguist-generated=true
+*.rbxlx text eol=lf linguist-generated=true
+dist/Vesper.luau linguist-generated=true
+src/Icons.luau linguist-vendored=true

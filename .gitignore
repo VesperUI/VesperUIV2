@@ -1,0 +1,18 @@
+# Local packaging output and Studio temporary files
+/*.zip
+*.lock
+*.rbxl
+*.rbxlx.autosave
+*.rbxm
+sourcemap.json
+
+# Development environment
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
