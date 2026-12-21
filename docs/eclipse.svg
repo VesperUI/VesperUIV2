@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="332" viewBox="0 0 1280 332" role="img" aria-labelledby="name desc">
   <title id="name">VesperUI V2 · Eclipse</title>
-  <desc id="desc">A lavender V and a blue solar eclipse above layers of dark mountain peaks.</desc>
+  <desc id="desc">The silver and blue VesperHub mark with a white star beside a solar eclipse over dark mountain peaks.</desc>
   <defs>
     <clipPath id="panel"><rect width="1280" height="332" rx="24"/></clipPath>
     <linearGradient id="night" x2="1" y2=".45">
@@ -17,6 +17,18 @@
     </radialGradient>
     <linearGradient id="ice" x1="0" y1=".8" x2=".9" y2=".2">
       <stop stop-color="#aa84fb"/><stop offset=".52" stop-color="#cfbcff"/><stop offset="1" stop-color="#95caff"/>
+    </linearGradient>
+    <linearGradient id="silver" x1=".22" y1="0" x2=".68" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#e8edf3"/>
+    </linearGradient>
+    <linearGradient id="silver-edge" x1=".14" y1="0" x2=".64" y2="1">
+      <stop stop-color="#ebeff3"/><stop offset="1" stop-color="#cdd5df"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1=".8" y1="0" x2=".1" y2="1">
+      <stop stop-color="#7ae0ff"/><stop offset="1" stop-color="#34bffc"/>
+    </linearGradient>
+    <linearGradient id="blue-edge" x1=".91" y1=".04" x2=".24" y2=".99">
+      <stop stop-color="#3cbcf3"/><stop offset=".6" stop-color="#35aae7"/><stop offset="1" stop-color="#118ad1"/>
     </linearGradient>
     <linearGradient id="moon" x1=".75" y1="0" x2=".4" y2="1">
       <stop stop-color="#292548"/><stop offset=".35" stop-color="#121127"/><stop offset=".75" stop-color="#16152f"/><stop offset="1" stop-color="#443660"/>
@@ -61,10 +73,15 @@
     <path fill="#262344" d="M0 270L88 290 190 273 259 284 375 295 487 289 576 267 633 273 722 234 744 241 761 239 824 269 894 292 962 268 993 270 1045 249 1120 276 1217 214 1280 231V332H0Z"/>
     <path fill="#17172f" d="M0 254L169 288 212 284 326 300 466 314 572 292 720 260 813 285 866 296 946 306 1056 268 1077 264 1104 250 1128 251 1196 220 1212 223 1280 201V332H0Z"/>
     <path fill="#0e0e1e" d="M0 286L58 296 146 289 319 316 442 310 570 320 731 295 829 303 945 326 1043 318 1180 279 1280 254V332H0Z"/>
-    <g transform="translate(88 101)">
-      <path fill="#9a84eb" d="M0 15Q-2 11 3 11H26Q29 11 31 15L63 81 51 103Q49 106 46 102Z"/>
-      <path fill="url(#ice)" d="M46 102L91 4Q93 0 96 0H120Q124 0 122 4L74 102Q72 106 69 106H51Q48 106 46 102Z"/>
-      <use xlink:href="#star" transform="translate(56 17) scale(1.6)"/>
+    <g id="vesperhub" transform="translate(76 98) scale(.18) translate(-236 -272)">
+      <path fill="url(#silver)" d="M236 318H401L611 682 530 818Z"/>
+      <path fill="url(#silver-edge)" d="M236 318L357 390 570 750 530 818Z"/>
+      <path fill="#fff" opacity=".65" d="M357 390L580 733 570 750Z"/>
+      <path fill="url(#cyan)" d="M546 845L852 318H1017L626 985Z"/>
+      <path fill="url(#blue-edge)" d="M1017 318L896 390 626 848V985Z"/>
+      <path fill="#25adf0" d="M546 845L626 848V985Z"/>
+      <path fill="#cbf4ff" opacity=".72" d="M896 390L626 848 699 713Z"/>
+      <path fill="url(#silver)" d="M626 272C637 359 651 376 742 389C652 400 637 418 626 506C613 417 599 401 511 389C599 376 614 359 626 272Z"/>
     </g>
     <g font-family="Segoe UI,Helvetica,Arial,sans-serif">
       <text x="238" y="178" font-size="91" font-weight="650" fill="#faf9ff" letter-spacing="-4">Vesper<tspan fill="url(#ice)">UI</tspan></text>

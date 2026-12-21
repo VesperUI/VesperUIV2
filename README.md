@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/eclipse.svg" width="100%" alt="VesperUI V2 · Eclipse">
+  <img src="docs/eclipse.svg" width="100%" alt="VesperUI V2 · Eclipse with the VesperHub logo">
 </p>
 
 <p align="center">
@@ -13,6 +13,14 @@
   <a href="#simple-example"><strong>Simple example</strong></a> &nbsp; · &nbsp;
   <a href="#component-examples"><strong>Components</strong></a> &nbsp; · &nbsp;
   <a href="Documentation.md"><strong>API guide</strong></a>
+</p>
+
+## In-game preview
+
+<p align="center">
+  <a href="docs/eclipse-preview.png"><img src="docs/eclipse-preview.png" width="100%" alt="VesperUI V2 in Roblox, with the General tab open and Camera and Interface controls side by side"></a>
+  <br>
+  <sub>General tab · Eclipse theme · Player details hidden for privacy</sub>
 </p>
 
 ## Try the demo
