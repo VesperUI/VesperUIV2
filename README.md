@@ -17,8 +17,9 @@
 
 ## In-game preview
 
+<!-- Use a new filename for each replacement so the browser fetches the new screenshot. -->
 <p align="center">
-  <a href="docs/eclipse-preview.png"><img src="docs/eclipse-preview.png" width="100%" alt="VesperUI 2.0.1 in Roblox with the silver and blue VesperHub logo, the General tab selected and Camera and Interface controls side by side"></a>
+  <a href="docs/eclipse-preview-v2.0.1.png"><img src="docs/eclipse-preview-v2.0.1.png" width="100%" alt="VesperUI 2.0.1 in Roblox with the silver and blue VesperHub logo, the General tab selected and Camera and Interface controls side by side"></a>
   <br>
   <sub>General tab · <a href="Changelog.md">Eclipse 2.0.1</a> · Player details hidden for privacy</sub>
 </p>
