@@ -42,7 +42,7 @@ export type WindowOptions = {
 	Notifications: { [string]: any }?,
 	Parent: Instance?,
 }
-local V = { Version = "2.0.0", Window = {}, Container = {}, Element = {}, Flags = {}, Options = {} }
+local V = { Version = "2.0.1", Window = {}, Container = {}, Element = {}, Flags = {}, Options = {} }
 V.Window.__index = V.Window
 V.Container.__index = V.Container
 V.Element.__index = V.Element
@@ -1907,41 +1907,90 @@ return function(V)
 		self:Paint(img, "ImageColor3", "Muted")
 		return img
 	end
+	-- Draw the VesperHub facets and four-point star as static horizontal spans.
+	-- The coordinates share the logo's width as their unit. A single gradient
+	-- per row keeps the gaps transparent, even over a custom theme or glow.
+	local function drawMark(logo, size)
+		local color, alpha = ColorSequenceKeypoint.new, NumberSequenceKeypoint.new
+		local silver, shade = Color3.fromHex("EBEFF3"), Color3.fromHex("CDD5DF")
+		local cyan, blue = Color3.fromHex("7AE0FF"), Color3.fromHex("28B7F5")
+		local edge, tip = Color3.fromHex("3CBCF3"), Color3.fromHex("118AD1")
+		local width = size - 1
+		local top = math.round(size * 0.1)
+		-- Center the star on a pixel row so its horizontal tips survive at 27–30 px.
+		local star = top + math.floor(0.091 * width)
+		local stem = if size % 2 == 0 then 0.8 else 0.35
+		for row = 0, size - 1 do
+			local y = (row + 0.5 - top) / width
+			local mask, colors = { alpha(0, 1) }, { color(0, white) }
+			local function span(left, right, a, b, split)
+				if right - left < 0.001 then
+					return
+				end
+				local l, r = (left * width + 0.5) / size, (right * width + 0.5) / size
+				local fade = math.min(0.48 / size, 0.013, (r - l) * 0.45)
+				table.insert(mask, alpha(l - fade, 1))
+				table.insert(mask, alpha(l + fade, 0))
+				table.insert(mask, alpha(r - fade, 0))
+				table.insert(mask, alpha(r + fade, 1))
+				table.insert(colors, color(l, a))
+				if split then
+					local x = math.clamp((split * width + 0.5) / size, l + fade, r - fade)
+					table.insert(colors, color(x - fade / 2, a))
+					table.insert(colors, color(x + fade / 2, b))
+				end
+				table.insert(colors, color(r, b))
+			end
+
+			if y >= 0 then
+				span(
+					0.588 * y,
+					math.min(0.211 + 0.577 * y, 0.754 - 0.59 * y),
+					silver:Lerp(shade, y),
+					white:Lerp(silver, y),
+					math.min(1.68 * y, 0.102 + 0.57 * y)
+				)
+			end
+			local d = math.abs(row - star) / (0.15 * width)
+			if d < 1 then
+				local radius = 0.135 * (1 - math.sqrt(d)) ^ 2 + stem * (1 - d * d) / width
+				span(0.5 - radius, 0.5 + radius, white, white)
+			end
+			if y >= 0 then
+				span(
+					math.max(0.789 - 0.582 * y, 0.585 * y),
+					1 - 0.586 * y,
+					cyan:Lerp(blue, y),
+					edge:Lerp(tip, y),
+					math.max(0.5, 0.897 - 0.571 * y, 1 - 1.68 * y)
+				)
+			end
+			if #mask > 1 then
+				table.insert(mask, alpha(1, 1))
+				table.insert(colors, color(1, tip))
+				local strip = V.frame(logo, "Facet", O(size, 1))
+				strip.Position = O(0, row)
+				strip.BackgroundColor3, strip.BackgroundTransparency = white, 0
+				V.new(
+					"UIGradient",
+					{ Color = ColorSequence.new(colors), Transparency = NumberSequence.new(mask) },
+					strip
+				)
+			end
+		end
+	end
 	function W:Logo(parent, size)
 		local logo = V.frame(parent, "VesperLogo", O(size, size))
 		local custom = self.Options.Logo
 		if custom and custom ~= "" then
-			V.new(
-				"ImageLabel",
-				{
-					BackgroundTransparency = 1,
-					Size = UDim2.fromScale(1, 1),
-					Image = if tonumber(custom) then "rbxassetid://" .. custom else custom,
-					ScaleType = Enum.ScaleType.Fit,
-				},
-				logo
-			)
+			V.new("ImageLabel", {
+				BackgroundTransparency = 1,
+				Size = UDim2.fromScale(1, 1),
+				Image = if tonumber(custom) then "rbxassetid://" .. custom else custom,
+				ScaleType = Enum.ScaleType.Fit,
+			}, logo)
 		else
-			local function wing(x, y, width, length, rotation)
-				local part = V.new(
-					"Frame",
-					{
-						BackgroundColor3 = white,
-						Size = UDim2.fromScale(width, length),
-						AnchorPoint = Vector2.new(0.5, 0.5),
-						Position = UDim2.fromScale(x, y),
-						Rotation = rotation,
-					},
-					logo
-				)
-				V.round(part, 2)
-				self:Gradient(part)
-			end
-			wing(0.32, 0.54, 0.24, 0.78, -30)
-			wing(0.67, 0.49, 0.25, 0.9, 29)
-			local star = self:Icon(logo, "sparkle", math.max(6, math.floor(size * 0.29)))
-			star.Position = UDim2.fromScale(0.29, 0)
-			self:Paint(star, "ImageColor3", "Text")
+			drawMark(logo, size)
 		end
 		return logo
 	end
@@ -3724,7 +3773,7 @@ return function(V)
 			end
 		end
 		self._title.Visible = not w.Compact
-		self._badge.Visible = not w.Compact and self.Badge ~= nil
+		self._badge.Visible = not w.Compact and self._badge.Text ~= ""
 		local iconSize = w.Options.Appearance.IconSize
 		self.Icon.Size = O(iconSize, iconSize)
 		self.Icon.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -3783,10 +3832,11 @@ return function(V)
 		end
 	end
 	function C:SetBadge(text)
-		self.Badge = text
-		self._badge.Text = tostring(text or "")
-		self._title.Size = D(1, if text then -76 else -42, 1, 0)
-		self._badge.Visible = text ~= nil and not self.Window.Compact
+		-- Badge is also a control constructor. Keep the tab value on its label.
+		local label = tostring(text or ""):match("^%s*(.-)%s*$")
+		self._badge.Text = label
+		self._title.Size = D(1, if label ~= "" then -76 else -42, 1, 0)
+		self._badge.Visible = label ~= "" and not self.Window.Compact
 		return self
 	end
 	function C:MoveTo(position)

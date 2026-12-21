@@ -66,7 +66,7 @@ return function(V)
 			end
 		end
 		self._title.Visible = not w.Compact
-		self._badge.Visible = not w.Compact and self.Badge ~= nil
+		self._badge.Visible = not w.Compact and self._badge.Text ~= ""
 		local iconSize = w.Options.Appearance.IconSize
 		self.Icon.Size = O(iconSize, iconSize)
 		self.Icon.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -125,10 +125,11 @@ return function(V)
 		end
 	end
 	function C:SetBadge(text)
-		self.Badge = text
-		self._badge.Text = tostring(text or "")
-		self._title.Size = D(1, if text then -76 else -42, 1, 0)
-		self._badge.Visible = text ~= nil and not self.Window.Compact
+		-- Badge is also a control constructor. Keep the tab value on its label.
+		local label = tostring(text or ""):match("^%s*(.-)%s*$")
+		self._badge.Text = label
+		self._title.Size = D(1, if label ~= "" then -76 else -42, 1, 0)
+		self._badge.Visible = label ~= "" and not self.Window.Compact
 		return self
 	end
 	function C:MoveTo(position)

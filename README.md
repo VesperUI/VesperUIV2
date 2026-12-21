@@ -20,7 +20,7 @@
 <p align="center">
   <a href="docs/eclipse-preview.png"><img src="docs/eclipse-preview.png" width="100%" alt="VesperUI V2 in Roblox, with the General tab open and Camera and Interface controls side by side"></a>
   <br>
-  <sub>General tab · Eclipse theme · Player details hidden for privacy</sub>
+  <sub>General tab · Eclipse 2.0.0 · Player details hidden for privacy. <a href="Changelog.md">2.0.1</a> updates the logo and removes empty tab badges.</sub>
 </p>
 
 ## Try the demo
@@ -597,7 +597,7 @@ Save the preset, switch captions off and load the preset to restore them. Keep e
 | [Control reference](docs/Controls.md) | Shorthand constructors, callback types and update methods |
 | [Window features](docs/Features.md) | Floating logo, loading screen, Spotlight, notifications and dialogs |
 | [Themes and profiles](docs/Profiles.md) | Ten theme choices, JSON transfer, autosave, backups and storage |
-| [Release notes](Changelog.md) | Changes in V2 and validation scope |
+| [Release notes](Changelog.md) | Changes in V2, including the 2.0.1 badge and logo update |
 
 **Saving between visits** · Profiles live in memory by default. Use **Export** for a portable JSON copy or install the [optional server adapter](docs/Profiles.md#optional-cross-session-storage) to save between visits. The demo runs without server storage.
 

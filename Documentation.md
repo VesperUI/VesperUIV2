@@ -36,7 +36,7 @@ local window = Vesper:CreateWindow({
 })
 ```
 
-- `Logo` accepts a numeric Roblox image ID or asset URI. Omit it for the V mark. `Subtitle` overrides the version caption. `Parent` defaults to the local PlayerGui.
+- `Logo` accepts a numeric Roblox image ID or asset URI. The title bar, loading screen and floating button use the built-in VesperHub mark by default. Use `Minimize.Logo.Image` to override only the floating mark. `Subtitle` overrides the version caption. `Parent` defaults to the local PlayerGui.
 - `Icon` on tabs, sections and controls accepts a Lucide name such as `"sliders-horizontal"`, a numeric image ID or a Roblox asset URI. Named icons use the included sprite index. Roblox must be able to load the images.
 - The sidebar switches to icons under 710 logical pixels. When fewer than 535 pixels remain for content, both columns stack in section creation order. The scale shrinks further when the viewport cannot fit 410 × 325.
 - Text scale ranges from 0.85 to 1.15. Window scale ranges from 0.65 to 1.6. Select `"Square"` for squared switches. Motion styles are `"Smooth"`, `"Spring"` and `"Linear"`. Scrolling uses native ScrollingFrames with optional elasticity.
@@ -76,6 +76,8 @@ window:CreateHomeTab()
 | Tab | Options include `Category`, `Selected`, `Columns`, `Badge`, `Tooltip`, `Lazy` and `Resettable`. Use `:Select()`, `:SetBadge(textOrNil)`, `:MoveTo(index)` and `:Destroy()`. `:OnSelected(fn)` returns a disconnect function. |
 | Section | `:Section(name, side)` and `:Groupbox(name, side)` share the same implementation. The table form accepts `Collapsed` and `Collapsible`. Rename with `:Set(name)`, fold with `:SetCollapsed(true)` or remove with `:Destroy()`. Controls added directly to a tab use a headerless section. |
 | Subtabs | Use `:SubTabs({ "A", "B" })` on a tab or section. `group:Tab("C")` adds a page. Each page accepts controls and has `:Select()`. |
+
+Tab badges are optional. Use `Badge = "New"` when creating a tab, update it with `gallery:SetBadge(3)` or remove it with `gallery:SetBadge(nil)`. Blank strings clear the badge too. The compact sidebar hides all badges until it expands.
 
 The first tab opens automatically. Mouse dragging reorders tabs within their category. `RememberTab` remembers the selected tab for another window with the same name and profile namespace in this client session. Spotlight indexes lazy controls after their first creation.
 

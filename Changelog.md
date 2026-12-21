@@ -1,5 +1,11 @@
 # VesperUI · Release notes
 
+## 2.0.1 · Tab badges and VesperHub branding
+
+- Tabs show a badge only when given a nonblank label or number. Clear it with `:SetBadge(nil)`. Compact mode hides badges and restores configured labels when the sidebar expands.
+- A tab with a navigation badge can also create a `:Badge()` control in its content.
+- The title bar, loading screen and floating restore button now use the silver and blue VesperHub mark with a white star. Custom logo images still take precedence.
+
 ## 2.0.0 · Eclipse
 
 - Added a graphite window, lavender and blue accents, ten theme choices including Custom, live theme editing, reduced motion and text scaling.

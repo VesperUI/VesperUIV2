@@ -4,6 +4,14 @@ local rb = require("@lune/roblox")
 local Vesper, services, step = runtime()
 local w = Vesper:CreateWindow({ Name = "Fixture", Loading = { Enabled = true } })
 assert(w.Root.Parent == w.Stage and w.Modal)
+local logoCount = 0
+for _, item in ipairs(w.Stage:GetDescendants()) do
+	if item.Name == "VesperLogo" then
+		logoCount += 1
+		assert(item:FindFirstChild("Facet") and not item:FindFirstChildOfClass("ImageLabel"))
+	end
+end
+assert(logoCount == 3, "Expected title bar, floating and loading marks")
 step(2)
 assert(not w.Modal)
 local tab = w:Tab("General", "sliders-horizontal")
@@ -206,9 +214,18 @@ assert(demo and camera.FieldOfView == 80)
 for _, page in ipairs(demo.Tabs) do
 	page:Select()
 	tick(0)
+	assert(page._badge.Visible == (page.Name == "Gallery"), "Unexpected badge on " .. page.Name)
 end
 assert(demo.Root:FindFirstChild("Preview", true))
 demoServices.RunService.RenderStepped:Fire(1 / 60)
 demo:Destroy()
 assert(camera.FieldOfView == 70)
 print("Example script, lazy gallery and camera restoration passed")
+
+local custom = Vesper:CreateWindow({ Logo = 123, Minimize = { Logo = { Image = 456 } } })
+local titleLogo = custom.Root:FindFirstChild("VesperLogo", true)
+assert(titleLogo:FindFirstChildOfClass("ImageLabel").Image == "rbxassetid://123")
+local floating = custom.Stage:FindFirstChild("RestoreVesper"):FindFirstChild("Restore")
+assert(floating:FindFirstChildOfClass("ImageLabel").Image == "rbxassetid://456")
+custom:Destroy()
+print("VesperHub marks and custom logo overrides passed")
