@@ -1,5 +1,6 @@
 """Compile, run offline regressions, and verify the contents of both Studio artifacts."""
 from pathlib import Path
+from hashlib import sha256
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
@@ -45,10 +46,22 @@ def run(*args):
     subprocess.run(args, cwd=ROOT, check=True)
 
 
+def verify_preview():
+    original = (ROOT / "docs/eclipse-preview.png").read_bytes()
+    version = sha256(original).hexdigest()[:16]
+    path = f"docs/generated/eclipse-{version}.png"
+    readme = content(ROOT / "README.md")
+    assert (ROOT / path).read_bytes() == original
+    assert f'href="{path}"' in readme and f'src="{path}"' in readme
+    print(f"README preview and full-size link match {path}", flush=True)
+
+
+verify_preview()
 folders = ["src", "tests", "examples", "server", "dist", "licenses", "tools", "docs"]
 files = sorted(p for folder in folders for p in (ROOT / folder).rglob("*")
                if p.is_file() and "__pycache__" not in p.parts)
 files += sorted(ROOT.glob("*.md")) + sorted(ROOT.glob("*.project.json"))
+files.append(ROOT / ".github/workflows/preview.yml")
 run("luau-compile", "--null", *(str(p) for p in files if p.suffix == ".luau"))
 for test in ["smoke", "controls", "navigation", "storage", "latest"]:
     run("lune", "run", f"tests/{test}.luau")

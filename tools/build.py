@@ -5,6 +5,8 @@ import shutil
 import subprocess
 import sys
 
+from update_preview import update_preview
+
 
 def pack_icons(source):
     """Share each Roblox asset ID across its sprite coordinates."""
@@ -24,6 +26,7 @@ def pack_icons(source):
 
 
 ROOT = Path(__file__).resolve().parents[1]
+update_preview(ROOT)
 SRC, DIST = ROOT / "src", ROOT / "dist"
 DIST.mkdir(exist_ok=True)
 entry = (SRC / "init.luau").read_text("utf-8-sig")

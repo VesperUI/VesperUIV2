@@ -17,11 +17,11 @@
 
 ## In-game preview
 
-<!-- Use a new filename for each replacement so the browser fetches the new screenshot. -->
+<!-- Replace docs/eclipse-preview.png. tools/update_preview.py maintains both URLs. -->
 <p align="center">
-  <a href="docs/eclipse-preview-v2.0.1.png"><img src="docs/eclipse-preview-v2.0.1.png" width="100%" alt="VesperUI 2.0.1 in Roblox with the silver and blue VesperHub logo, the General tab selected and Camera and Interface controls side by side"></a>
+  <a href="docs/generated/eclipse-ce631b13b2ea2cf9.png"><img src="docs/generated/eclipse-ce631b13b2ea2cf9.png" width="100%" alt="VesperUI in Roblox with the General tab selected and Camera and Interface controls side by side"></a>
   <br>
-  <sub>General tab · <a href="Changelog.md">Eclipse 2.0.1</a> · Player details hidden for privacy</sub>
+  <sub>General tab · <a href="Changelog.md">Eclipse</a> · Player details hidden for privacy</sub>
 </p>
 
 ## Try the demo
@@ -613,6 +613,8 @@ python tools/verify.py
 ```
 
 The tests use Roblox value types and reflection metadata with simulated services, input and tween completion. They do not render pixels or contact Roblox. In Studio, check the fonts, icon loading, mobile emulation, drag targets and controller focus. Test cloud storage separately in a published test experience.
+
+**Updating the screenshot** · Hide player details before uploading. Replace [docs/eclipse-preview.png](docs/eclipse-preview.png) on `main`. The [preview workflow](.github/workflows/preview.yml) updates both links automatically. For a single local commit, run `python tools/update_preview.py` or the regular build and include the README and generated image changes.
 
 </details>
 
