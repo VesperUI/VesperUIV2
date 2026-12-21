@@ -18,9 +18,9 @@
 ## In-game preview
 
 <p align="center">
-  <a href="docs/eclipse-preview.png"><img src="docs/eclipse-preview.png" width="100%" alt="VesperUI V2 in Roblox, with the General tab open and Camera and Interface controls side by side"></a>
+  <a href="docs/eclipse-preview.png"><img src="docs/eclipse-preview.png" width="100%" alt="VesperUI 2.0.1 in Roblox with the silver and blue VesperHub logo, the General tab selected and Camera and Interface controls side by side"></a>
   <br>
-  <sub>General tab · Eclipse 2.0.0 · Player details hidden for privacy. <a href="Changelog.md">2.0.1</a> updates the logo and removes empty tab badges.</sub>
+  <sub>General tab · <a href="Changelog.md">Eclipse 2.0.1</a> · Player details hidden for privacy</sub>
 </p>
 
 ## Try the demo
