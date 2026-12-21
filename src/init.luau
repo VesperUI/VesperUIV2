@@ -38,7 +38,7 @@ export type WindowOptions = {
 	Notifications: { [string]: any }?,
 	Parent: Instance?,
 }
-local V = { Version = "2.0.1", Window = {}, Container = {}, Element = {}, Flags = {}, Options = {} }
+local V = { Version = "2.0.2", Window = {}, Container = {}, Element = {}, Flags = {}, Options = {} }
 V.Window.__index = V.Window
 V.Container.__index = V.Container
 V.Element.__index = V.Element

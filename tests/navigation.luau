@@ -1,6 +1,6 @@
 local runtime = require("./Runtime")
 local rb = require("@lune/roblox")
-local Vesper, _, step = runtime()
+local Vesper, services, step = runtime()
 local count = 0
 for key, icon in pairs(require("../src/Icons")) do
 	local packed = assert(Vesper.Icons[key], key)
@@ -97,3 +97,102 @@ assert(w:GetFlag("advanced"))
 w:Destroy()
 step(1)
 print("Responsive layout, Spotlight, theme sizing and navigation lifecycle passed")
+
+-- Use the full screen and the inset Stage independently, just as a notched
+-- phone does. The fixture has no renderer, so measure the scaled offsets.
+local input, gui = services.UserInputService, services.GuiService
+local display
+function gui:GetInsetArea(kind)
+	assert(kind == rb.Enum.ScreenInsets.None)
+	return display
+end
+input.TouchEnabled = true
+gui.ViewportDisplaySize = rb.Enum.DisplaySize.Small
+display = rb.Rect.new(0, 0, 1200, 800)
+local phone = Vesper:CreateWindow({ Name = "Mobile layout", Motion = { ReducedMotion = true } })
+local tab = phone:Tab("General")
+local right = tab:Section("Interface", "Right")
+local function viewport(width, height, left, top, rightInset, bottom)
+	display = rb.Rect.new(-left, -top, width - left, height - top)
+	phone.Stage._props.AbsoluteSize = rb.Vector2.new(width - left - rightInset, height - top - bottom)
+	phone.Stage:GetPropertyChangedSignal("AbsoluteSize"):Fire()
+end
+local function rendered()
+	local root = phone.Root
+	local size = rb.Vector2.new(root.Size.X.Offset, root.Size.Y.Offset) * phone.Scale.Scale
+	local center = rb.Vector2.new(root.Position.X.Offset, root.Position.Y.Offset)
+	local lo, hi = center - size / 2, center + size / 2
+	local bounds = phone.Stage.AbsoluteSize
+	assert(lo.X >= -0.6 and lo.Y >= -0.6 and hi.X <= bounds.X + 0.6 and hi.Y <= bounds.Y + 0.6)
+	return size, center - display.Min
+end
+local function checkLandscape(x, y)
+	local size, center = rendered()
+	assert(math.abs(size.X - x * 0.718) < 2.5 and math.abs(size.Y - y * 0.708) < 2.5, tostring(size))
+	assert((center - rb.Vector2.new(x, y) / 2).Magnitude < 1, tostring(center))
+	assert(phone._bar.Size.Y.Offset == 44 and phone.Main.Position.Y.Offset == 45)
+end
+
+viewport(2436, 1080, 132, 153, 111, 27)
+checkLandscape(2436, 1080)
+assert(phone.Sidebar.Size.X.Offset == 136 and right.Root.Parent == tab.Right)
+viewport(1080, 2436, 0, 150, 0, 64)
+local rotated = rendered()
+assert(math.abs(rotated.X - 1080 * 0.87) < 3 and math.abs(rotated.Y - 2436 * 0.46) < 3)
+viewport(904, 400, 49, 56, 42, 10)
+checkLandscape(904, 400)
+assert(not phone.Compact and phone._two)
+local startSize, startCenter = rendered()
+phone.Root._props.AbsoluteSize = startSize
+phone.Root._props.AbsolutePosition = startCenter + display.Min - startSize / 2
+local touch = { UserInputType = rb.Enum.UserInputType.Touch, Position = rb.Vector3.new(700, 274, 0) }
+phone._resize.InputBegan:Fire(touch)
+touch.Position = rb.Vector3.new(780, 310, 0)
+input.InputChanged:Fire(touch)
+input.InputEnded:Fire(touch)
+checkLandscape(904, 400)
+phone:SetSize(790, 490)
+phone._center = nil
+phone:Maximize(true)
+assert(rendered().X > 750 and phone._bar.Size.Y.Offset == 56)
+phone:Maximize(false)
+checkLandscape(904, 400)
+viewport(844, 390, 47, 50, 47, 14)
+checkLandscape(844, 390)
+viewport(667, 375, 0, 36, 0, 0)
+checkLandscape(667, 375)
+assert(phone.Compact and phone._find.Visible)
+phone._center = rb.Vector2.new(480, 120)
+phone:Minimize()
+viewport(390, 844, 0, 54, 0, 25)
+phone:Restore()
+step(1)
+local portraitSize, portraitCenter = rendered()
+assert(phone.Compact and right.Root.Parent == tab.Left)
+assert(portraitSize.X <= 390 * 0.87 + 1 and portraitSize.Y <= 844 * 0.46 + 1)
+assert((portraitCenter - rb.Vector2.new(195, 422)).Magnitude < 1)
+assert(phone:GetSize() == rb.Vector2.new(790, 490) and phone.Options.Appearance.Scale == 1)
+viewport(812, 360, 50, 62, 38, 16)
+rendered() -- An unusually tall inset wins over perfect centering.
+phone:SetSize(1000, 600)
+phone:SetScale(1.35)
+viewport(904, 400, 49, 56, 42, 10)
+checkLandscape(904, 400)
+assert(phone:GetSize() == rb.Vector2.new(1000, 600) and phone.Options.Appearance.Scale == 1.35)
+phone:SetScale(1)
+phone:SetSize(500, 325)
+assert(rendered().X < 500) -- A smaller custom window stays small.
+phone:SetSize(790, 490)
+viewport(1024, 768, 0, 36, 0, 0)
+assert(rendered() == rb.Vector2.new(790, 490))
+for _, kind in ipairs({ rb.Enum.DisplaySize.Medium, rb.Enum.DisplaySize.Large }) do
+	gui.ViewportDisplaySize = kind
+	viewport(904, 400, 0, 0, 0, 0)
+	assert(rendered() == rb.Vector2.new(790, 380) and phone._bar.Size.Y.Offset == 56)
+end
+gui.ViewportDisplaySize = rb.Enum.DisplaySize.Small
+input.TouchEnabled = false
+phone:Layout()
+assert(rendered() == rb.Vector2.new(790, 380))
+phone:Destroy()
+print("Phone safe areas, landscape size, rotation, maximization and non-phone defaults passed")

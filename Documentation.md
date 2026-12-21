@@ -42,6 +42,19 @@ local window = Vesper:CreateWindow({
 - Text scale ranges from 0.85 to 1.15. Window scale ranges from 0.65 to 1.6. Select `"Square"` for squared switches. Motion styles are `"Smooth"`, `"Spring"` and `"Linear"`. Scrolling uses native ScrollingFrames with optional elasticity.
 - Create one window for the simplest setup. `Vesper.Active`, `Vesper.Flags` and `Vesper.Options` point to the most recently created window, its values and its flag-to-control map. Explicit window methods avoid relying on the active window.
 
+### Phone sizing
+
+The window centers on the phone display and stays clear of the Roblox top bar and screen cutouts. The limits below apply to the whole display. A smaller configured window or a tight safe area can reduce the final size.
+
+| Orientation | Maximum width | Maximum height |
+| --- | ---: | ---: |
+| Landscape | 71.8% | 70.8% |
+| Portrait | 87% | 46% |
+
+The layout uses touch support, Roblox's small display classification and screen dimensions to recognize phones. A 44-unit title bar and a narrower sidebar make more room for content. Rotating the phone recenters the window. The library keeps the configured `Size` and `Appearance.Scale` in the profile, so `window:GetSize()` still reports the requested dimensions.
+
+Tap the maximize icon to use the available safe area. Tap it again to return to the phone layout.
+
 ## Build the sidebar and pages
 
 ```luau

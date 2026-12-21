@@ -30,6 +30,8 @@
 
 Open **Eclipse.rbxlx** in Roblox Studio and press **Play**. Try the camera controls in **General**, edit a theme in **Appearance**, then open **Gallery** for a rotating 3D preview.
 
+**On phones**, Eclipse opens centered and leaves room around the window for the game. Rotate the phone to reflow the controls, or tap the maximize icon for more space. See [phone sizing](Documentation.md#phone-sizing) for the limits.
+
 | Action | Shortcut |
 | --- | --- |
 | Minimize or restore | Press <kbd>Right Shift</kbd> or use **−** and tap the floating V. Drag the V to reposition it. |
@@ -598,7 +600,7 @@ Save the preset, switch captions off and load the preset to restore them. Keep e
 | [Control reference](docs/Controls.md) | Shorthand constructors, callback types and update methods |
 | [Window features](docs/Features.md) | Floating logo, loading screen, Spotlight, notifications and dialogs |
 | [Themes and profiles](docs/Profiles.md) | Ten theme choices, JSON transfer, autosave, backups and storage |
-| [Release notes](Changelog.md) | Changes in V2, including the 2.0.1 badge and logo update |
+| [Release notes](Changelog.md) | Changes in V2, including the 2.0.2 phone sizing update |
 
 **Saving between visits** · Profiles live in memory by default. Use **Export** for a portable JSON copy or install the [optional server adapter](docs/Profiles.md#optional-cross-session-storage) to save between visits. The demo runs without server storage.
 

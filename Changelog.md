@@ -1,5 +1,11 @@
 # VesperUI · Release notes
 
+## 2.0.2 · Phone sizing
+
+- Landscape windows open centered and use up to 71.8% of the screen width and 70.8% of its height. A shorter title bar and slimmer sidebar leave more room for controls.
+- Portrait windows use up to 87% of the width and 46% of the height. Rotating the phone recalculates the layout without changing saved window dimensions.
+- Maximize still expands into the available safe area. Desktop and console sizing are unchanged.
+
 ## 2.0.1 · Tab badges and VesperHub branding
 
 - Tabs show a badge only when given a nonblank label or number. Clear it with `:SetBadge(nil)`. Compact mode hides badges and restores configured labels when the sidebar expands.
